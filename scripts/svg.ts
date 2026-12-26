@@ -37,7 +37,7 @@ export const THEMES: readonly Theme[] = [
   },
 ]
 
-/** What goes into one image file. A fluid image leaves `width` out and crops to the space GitHub gives it. */
+/** What goes into one image file. A fluid image leaves `width` out, crops to the space GitHub gives it and pins its body with `pin`. */
 export interface Sheet {
   readonly height: number
   readonly width?: number
@@ -49,12 +49,28 @@ export interface Sheet {
 /**
  * Wraps a drawing as a standalone SVG file.
  *
+ * @remarks A fluid file is 100% high as well as wide. Firefox lays it out in device pixels, so a fixed height would
+ * squash it sideways on every screen denser than 1x.
  * @param sheet - Size, styles and markup.
  * @returns The file's text.
  */
 export function svgFile({ height, width, defs = '', css = '', body }: Sheet) {
   const style = css && `<style>${css}</style>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width ?? '100%'}" height="${height}">${style}<defs>${glyphDefs(defs + body)}${defs}</defs>${body}</svg>\n`
+  const size = width ? `width="${width}" height="${height}"` : 'width="100%" height="100%"'
+  return `<svg xmlns="http://www.w3.org/2000/svg" ${size}>${style}<defs>${glyphDefs(defs + body)}${defs}</defs>${body}</svg>\n`
+}
+
+/**
+ * Pins markup to a point across a fluid image and scales it so that `height` units fill the image.
+ *
+ * @remarks The box is one unit wide and slices, so only the image's height sets the scale. The markup spills out of it.
+ * @param x - Where the markup's zero sits across the image, such as `50%`.
+ * @param height - Height of the image as the README sets it.
+ * @param markup - The markup, in pixels.
+ * @returns The pinned markup.
+ */
+export function pin(x: string, height: number, markup: string) {
+  return `<svg x="${x}" width="1" height="100%" viewBox="0 0 ${height} ${height}" preserveAspectRatio="xMinYMin slice" overflow="visible">${markup}</svg>`
 }
 
 /**

@@ -4,7 +4,7 @@
  */
 
 import { HERO } from './content'
-import { asterisk, embed, svgFile, type Theme } from './svg'
+import { asterisk, embed, pin, svgFile, type Theme } from './svg'
 import { round, setLine, type TextStyle } from './type'
 
 /** Height of the image in pixels. The README sets the same number. */
@@ -105,7 +105,7 @@ function marqueeRow({ words, stars, width }: Unit, name: string, start: number, 
   ]
   const body = layers.map(({ id, style }) => {
     const copies = [-1, 0, 1].map((copy) => `<use href="#${id}" x="${round(start + copy * width)}"/>`).join('')
-    return `<g mask="url(#fade)" style="${style}"><svg x="50%" overflow="visible"><g class="${name}">${copies}</g></svg></g>`
+    return `<g mask="url(#fade)" style="${style}">${pin('50%', HERO_HEIGHT, `<g class="${name}">${copies}</g>`)}</g>`
   })
   return { defs: layers.map(({ id, markup }) => `<g id="${id}">${markup}</g>`).join(''), body: body.join('') }
 }
@@ -175,12 +175,12 @@ export function drawHero(theme: Theme) {
   const sentenceRow = marqueeRow(sentence, 'sentence', -420, dark ? '' : 'mix-blend-mode:difference')
   const [width, height] = [GRID.columns * TILE, GRID.rows * TILE]
   const image = `<image id="portrait" width="${width}" height="${height}" href="${embed(`portrait-${theme.name}`)}"/>`
-  const portrait = `<svg x="50%" overflow="visible"><g transform="translate(${-width / 2} ${PORTRAIT_TOP})"><use href="#portrait"/>${STRIPS.map(glitchStrip).join('')}</g></svg>`
+  const tiles = `<g transform="translate(${-width / 2} ${PORTRAIT_TOP})"><use href="#portrait"/>${STRIPS.map(glitchStrip).join('')}</g>`
   const ground = dark ? '' : `<rect width="100%" height="100%" fill="${theme.ground}"/>`
   return svgFile({
     height: HERO_HEIGHT,
     css: heroCss(name.width, sentence.width),
     defs: FADE + nameRow.defs + sentenceRow.defs + image,
-    body: ground + nameRow.body + portrait + sentenceRow.body,
+    body: ground + nameRow.body + pin('50%', HERO_HEIGHT, tiles) + sentenceRow.body,
   })
 }
