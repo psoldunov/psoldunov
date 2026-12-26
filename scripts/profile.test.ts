@@ -27,11 +27,20 @@ describe('README pictures', () => {
   })
 
   test('every file exists at the height the README gives it', () => {
-    for (const { dark, light, height } of PICTURES) {
+    for (const { dark, light, width, height } of PICTURES) {
+      const fluid = width.endsWith('%')
       for (const file of [dark, light]) {
         expect(existsSync(join(ROOT, file)), file).toBe(true)
-        expect(readFileSync(join(ROOT, file), 'utf8'), file).toMatch(new RegExp(`^<svg [^>]*height="${height}"`))
+        const svg = readFileSync(join(ROOT, file), 'utf8')
+        expect(svg, file).toMatch(new RegExp(`^<svg [^>]*height="${fluid ? '100%' : height}"`))
+        if (fluid) expect(svg, file).toContain(`viewBox="0 0 ${height} ${height}"`)
       }
+    }
+  })
+
+  test('fluid images ask for a shape, never a width, which Firefox gives in device pixels', () => {
+    for (const { dark, light } of PICTURES.filter(({ width }) => width.endsWith('%'))) {
+      for (const file of [dark, light]) expect(readFileSync(join(ROOT, file), 'utf8'), file).not.toMatch(/(min|max)-width/)
     }
   })
 

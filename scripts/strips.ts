@@ -1,7 +1,7 @@
 /** @file The small pieces between the cards: section headings, client rows, readouts and the contact button. */
 
 import type { ClientRow } from './content'
-import { ACCENT, arrow, arrowRoom, squircle, svgFile, type Theme } from './svg'
+import { ACCENT, arrow, arrowRoom, pin, squircle, svgFile, type Theme } from './svg'
 import { setLine } from './type'
 
 /** Image heights in pixels. The README sets the same numbers. */
@@ -13,8 +13,19 @@ export const READOUT_WIDTH = 278
 /** Below this width headings and rows use their phone layout. */
 const NARROW = 520
 
-/** Styles that swap the wide and the phone layout. */
-const SWAP = `.narrow{display:none}@media (max-width:${NARROW}px){.wide{display:none}.narrow{display:inline}}`
+/** Width of a line that runs out of any image. The image crops it. */
+const ENDLESS = 9999
+
+/**
+ * Swaps the wide and the phone layout.
+ *
+ * @remarks Asks for the image's shape, not its width, because Firefox answers in device pixels.
+ * @param height - Height of the image.
+ * @returns The stylesheet.
+ */
+function swapCss(height: number) {
+  return `.narrow{display:none}@media (max-aspect-ratio:${NARROW}/${height}){.wide{display:none}.narrow{display:inline}}`
+}
 
 /**
  * Draws a section heading in two voices, ink then mute.
@@ -32,7 +43,7 @@ export function drawHeading(lines: readonly [string, string], theme: Theme) {
     const [lead, tail] = lines.map((line) => setLine(line, { face: 'medium', size, tracking: -0.04 }))
     return `<g class="${name}">${lead.paint(-size * 0.04, base - size * 0.98, theme.ink)}${tail.paint(-size * 0.04, base, theme.mute)}</g>`
   })
-  return svgFile({ height: HEIGHTS.heading, css: SWAP, body: layouts.join('') })
+  return svgFile({ height: HEIGHTS.heading, css: swapCss(HEIGHTS.heading), body: pin('0', HEIGHTS.heading, layouts.join('')) })
 }
 
 /**
@@ -51,10 +62,11 @@ export function drawRow({ title, note, external }: ClientRow, last: boolean, the
   ].map(({ name, size, y, noteSize, noteY, column }) => {
     const heading = setLine(title, { face: 'medium', size, tracking: -0.03 })
     const aside = setLine(note, { face: 'regular', size: noteSize })
-    return `<g class="${name}">${heading.paint(0, y, theme.ink)}${arrow(heading.width, y, size, direction)}<svg x="${column}" overflow="visible">${aside.paint(0, noteY, theme.mute)}</svg></g>`
+    const lead = heading.paint(0, y, theme.ink) + arrow(heading.width, y, size, direction)
+    return `<g class="${name}">${pin('0', HEIGHTS.row, lead)}${pin(column, HEIGHTS.row, aside.paint(0, noteY, theme.mute))}</g>`
   })
-  const lines = [0, ...(last ? [HEIGHTS.row - 1] : [])].map((y) => `<rect y="${y}" width="100%" height="1" fill="${theme.line}"/>`)
-  return svgFile({ height: HEIGHTS.row, css: SWAP, body: [...lines, ...layouts].join('') })
+  const lines = [0, ...(last ? [HEIGHTS.row - 1] : [])].map((y) => `<rect y="${y}" width="${ENDLESS}" height="1" fill="${theme.line}"/>`)
+  return svgFile({ height: HEIGHTS.row, css: swapCss(HEIGHTS.row), body: [pin('0', HEIGHTS.row, lines.join('')), ...layouts].join('') })
 }
 
 /**
