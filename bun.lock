@@ -1,0 +1,33 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "psoldunov-profile",
+      "dependencies": {
+        "@fontsource-variable/geist-mono": "6.0.0",
+        "@fontsource-variable/mona-sans": "6.0.0",
+        "fontkit": "3.1.1",
+      },
+    },
+  },
+  "packages": {
+    "@fontsource-variable/geist-mono": ["@fontsource-variable/geist-mono@6.0.0", "", {}, "sha512-xdi6aauEbw+BpLHJbgjR3Q1nV1cuCeXMmYW+UWIGYGjFFPd4/dRkLJsQrRS5i2Oz/8wpGs+He7+KM2KcvAWMQw=="],
+
+    "@fontsource-variable/mona-sans": ["@fontsource-variable/mona-sans@6.0.0", "", {}, "sha512-Ym78L9bxle4Laf1Z4KNo+5hnuaRxOnOaJZaTzz9la6V4lpOx3mvSHOonSnXLlXN6OzV2ljHpffazIzTxOTWWHw=="],
+
+    "brotli": ["brotli@2.2.0", "", {}, "sha512-rgAdFn9g2B2bY1zSaojrjamA6aa7zrt8iFfGr4rziJv6aCg2CT5beDXo15vXv+tM3qRI6kiOPfZOUtfaLCK/8w=="],
+
+    "dfa": ["dfa@2.0.0", "", {}, "sha512-4Z/ig4JY/6CyXaPvkjuJu7q5+6SikugixA/1wf/52A9Z+WOJr8NFKd60pv6KCwsdVdDmCCE3JrGwPFYxNcw8xw=="],
+
+    "fflate": ["fflate@0.8.4", "", {}, "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ=="],
+
+    "fontkit": ["fontkit@3.1.1", "", { "dependencies": { "brotli": "^2.2.0", "dfa": "^2.0.0", "fflate": "^0.8.4", "restructure": "^3.0.2", "unicode-properties": "^2.0.2", "unicode-trie": "^3.0.0" } }, "sha512-ztxqBijRfmdAWqz2hNaPxQizUei5PiSBX/wuE9zbBpreOmyUMIyemE74PVjO7uxK5Dly4kTIpddC2fqIwqt+OA=="],
+
+    "restructure": ["restructure@3.0.2", "", {}, "sha512-gSfoiOEA0VPE6Tukkrr7I0RBdE0s7H1eFCDBk05l1KIQT1UIKNc5JZy6jdyW6eYH3aR3g5b3PuL77rq0hvwtAw=="],
+
+    "unicode-properties": ["unicode-properties@2.0.2", "", { "dependencies": { "unicode-trie": "^3.0.0" } }, "sha512-7MWOxBC6aT/+xeMKjdnp3GEuAMLmu0uRGD3jAN3PrGnjKynnellVkvQ6OYdeSIBwSdo67+zvgs1//7Qenb9iSA=="],
+
+    "unicode-trie": ["unicode-trie@3.0.0", "", { "dependencies": { "fflate": "^0.8.3" } }, "sha512-Cy+7EIpopVQ7ZCVZ8dFo1fmTk1lHMNxY62SeEhxsVEmISZEryEGgKSLzz6z6pquJXXopamfpi2AzsDCJ7KmAOA=="],
+  }
+}
